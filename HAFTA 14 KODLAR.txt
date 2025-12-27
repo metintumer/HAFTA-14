@@ -1,0 +1,64 @@
+select sum(sut_lt) / count(sut_lt) 
+from alinan_sut
+------------------------------
+select * 
+from alinan_sut
+where (sut_lt < 23)
+--------------------------------
+select * 
+from alinan_sut
+where (sut_lt < 
+               (select avg(sut_lt) from alinan_sut))
+------------------------------------------------------------
+select musteri_kodu , sum(sut_lt)
+from alinan_sut
+where (musteri_kodu= 229)
+group by musteri_kodu
+-------------------------------------------------------
+ SELECT
+ alinan_sut.musteri_kodu, alinan_sut.sut_tutar, verilen_urun.urun_tutar
+FROM      alinan_sut INNER JOIN
+          verilen_urun ON
+alinan_sut.musteri_kodu = verilen_urun.musteri_kodu;
+-------------------------------------------------------
+select alinan_sut.musteri_kodu, SUM(alinan_sut.sut_tutar), SUM(verilen_urun.urun_tutar)
+from alinan_sut INNER JOIN
+            verilen_urun  ON alinan_sut.musteri_kodu = verilen_urun.musteri_kodu
+			group by alinan_sut.musteri_kodu
+			order by alinan_sut.musteri_kodu DESC
+------------------------------------------------------------------------
+SELECT AVG(Ali)
+FROM (SELECT musteri_kodu, SUM(sut_lt) AS Ali
+FROM alinan_sut
+GROUP BY musteri_kodu)
+-------------------------------------
+SELECT        AVG(digorlu)
+FROM           
+ (SELECT        musteri_kodu, SUM(sut_lt) AS digorlu
+                  FROM            alinan_sut
+                 GROUP BY musteri_kodu) 
+----------------------------------------------------
+CREATE PROCEDURE ayliksuthesabi( 
+
+	@time1 datetime,
+	@time2 datetime)
+AS
+BEGIN
+	SELECT        SUM(sut_tutar) AS Expr1
+FROM            alinan_sut
+WHERE        (tarih BETWEEN '2014-12-01' AND '2014-12-30')
+END
+GO
+----------------------------------------------------------
+exec ayliksuthesabi '2014-11-01' ,  '2014-12-01'
+--------------------------------------------------------
+exec ayliksuthesabi '2014-11-01' ,  '2014-12-01'
+
+	
+
+BEGIN
+	SELECT        SUM(sut_tutar) AS Expr1
+FROM            alinan_sut
+WHERE        (tarih BETWEEN @time1 AND @time2)
+END
+GO
